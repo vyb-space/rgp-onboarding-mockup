@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Onboarding — Restoration Growth Partners</title>
+  <style>
+    /* =============================================
+       RESTORATION GROWTH PARTNERS — ONBOARDING FORM
+       Brand Colors:
+         Primary Blue:   #2d75bb
+         Dark Navy:      #284053
+         Orange Accent:  #fe860a
+         Light Blue BG:  #E1EFFB
+         White:          #ffffff
+    ============================================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f4f7fb;
+      color: #333;
+    }
+
+    /* ---- HEADER ---- */
+    .header {
+      background-color: #284053;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .header img {
+      height: 60px;
+      /* Replace src with actual RGP logo URL */
+    }
+
+    .header-logo-text {
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .header-logo-text span {
+      color: #fe860a;
+    }
+
+    /* ---- PROGRESS BAR ---- */
+    .progress-container {
+      background-color: #fff;
+      border-bottom: 1px solid #e0e8f4;
+      padding: 16px 0;
+    }
+
+    .progress-steps {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      flex: 1;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 60%;
+      width: 80%;
+      height: 2px;
+      background-color: #d0dce8;
+      z-index: 0;
+    }
+
+    .step.active:not(:last-child)::after {
+      background-color: #2d75bb;
+    }
+
+    .step-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #d0dce8;
+      color: #888;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step.active .step-circle {
+      background-color: #2d75bb;
+      color: #fff;
+    }
+
+    .step.done .step-circle {
+      background-color: #fe860a;
+      color: #fff;
+    }
+
+    .step-label {
+      font-size: 11px;
+      color: #888;
+      margin-top: 6px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .step.active .step-label {
+      color: #2d75bb;
+      font-weight: 700;
+    }
+
+    /* ---- HERO SECTION ---- */
+    .hero {
+      background: linear-gradient(135deg, #2d75bb 0%, #284053 100%);
+      padding: 36px 20px 32px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      color: #fe860a;
+    }
+
+    .hero p {
+      font-size: 15px;
+      opacity: 0.88;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* ---- MAIN FORM CONTAINER ---- */
+    .form-wrapper {
+      max-width: 760px;
+      margin: 32px auto 48px;
+      padding: 0 16px;
+    }
+
+    /* ---- SECTION CARDS ---- */
+    .form-section {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(40, 64, 83, 0.08);
+      border-top: 4px solid #2d75bb;
+    }
+
+    .form-section.accent {
+      border-top-color: #fe860a;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e8eff8;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background-color: #E1EFFB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #284053;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: #777;
+      margin-top: 2px;
+    }
+
+    /* ---- FORM FIELDS ---- */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-row.single {
+      grid-template-columns: 1fr;
+    }
+
+    .form-row.triple {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #284053;
+      margin-bottom: 6px;
+    }
+
+    label .required {
+      color: #fe860a;
+      margin-left: 2px;
+    }
+
+    label .hint {
+      font-weight: 400;
+      color: #888;
+      font-size: 12px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #d0dce8;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #333;
+      background-color: #fafcff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #2d75bb;
+      box-shadow: 0 0 0 3px rgba(45, 117, 187, 0.12);
+      background-color: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* ---- CHECKBOX GROUP ---- */
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f4f7fb;
+      border: 1.5px solid #d0dce8;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 13px;
+      font-weight: 500;
+      color: #284053;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #2d75bb;
+      flex-shrink: 0;
+    }
+
+    .checkbox-item:hover {
+      border-color: #2d75bb;
+      background: #E1EFFB;
+    }
+
+    /* ---- RADIO GROUP ---- */
+    .radio-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f4f7fb;
+      border: 1.5px solid #d0dce8;
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 13px;
+      font-weight: 500;
+      color: #284053;
+    }
+
+    .radio-item input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #2d75bb;
+    }
+
+    .radio-item:hover {
+      border-color: #2d75bb;
+      background: #E1EFFB;
+    }
+
+    /* ---- FILE UPLOAD ---- */
+    .file-upload-area {
+      border: 2px dashed #b0c8e4;
+      border-radius: 10px;
+      padding: 28px;
+      text-align: center;
+      background: #f4f7fb;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .file-upload-area:hover {
+      border-color: #2d75bb;
+      background: #E1EFFB;
+    }
+
+    .file-upload-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .file-upload-text {
+      font-size: 14px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    .file-upload-text span {
+      color: #2d75bb;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .file-upload-hint {
+      font-size: 12px;
+      color: #999;
+      margin-top: 6px;
+    }
+
+    /* ---- INFO CALLOUT ---- */
+    .info-callout {
+      background: #E1EFFB;
+      border-left: 4px solid #2d75bb;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #284053;
+      line-height: 1.5;
+    }
+
+    /* ---- SUBMIT BUTTON ---- */
+    .submit-section {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #fe860a, #ff6b00);
+      color: #fff;
+      border: none;
+      padding: 16px 52px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(254, 134, 10, 0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+      letter-spacing: 0.3px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(254, 134, 10, 0.45);
+    }
+
+    .submit-note {
+      font-size: 12px;
+      color: #999;
+      margin-top: 12px;
+    }
+
+    /* ---- FOOTER ---- */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .form-row.triple {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 22px;
+      }
+      .form-section {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <!-- Swap this img src for the actual RGP logo URL -->
+    <div class="header-logo-text">Restoration <span>Growth</span> Partners</div>
+  </div>
+
+  <!-- PROGRESS STEPS -->
+  <div class="progress-container">
+    <div class="progress-steps">
+      <div class="step active">
+        <div class="step-circle">1</div>
+        <div class="step-label">Your Info</div>
+      </div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <div class="step-label">Book Call</div>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <div class="step-label">We Build</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Welcome to <span>RGP</span> — Let's Get Started</h1>
+    <p>Fill out the form below so we can set up your account and hit the ground running. This takes about 10–15 minutes and covers everything we need to build your marketing system.</p>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-wrapper">
+    <form>
+
+      <!-- SECTION 1: ABOUT YOU -->
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-icon">👤</div>
+          <div>
+            <div class="section-title">About You</div>
+            <div class="section-subtitle">Your personal contact information</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name <span class="required">*</span></label>
+            <input type="text" placeholder="First Name" />
+          </div>
+          <div class="form-group">
+            <label>Last Name <span class="required">*</span></label>
+            <input type="text" placeholder="Last Name" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Personal Email <span class="required">*</span></label>
+            <input type="email" placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Personal Phone <span class="required">*</span></label>
+            <input type="tel" placeholder="+1 (555) 000-0000" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Job Title <span class="required">*</span></label>
+            <input type="text" placeholder="e.g. Owner / CEO" />
+          </div>
+          <div class="form-group">
+            <label>Birthday <span class="required">*</span></label>
+            <input type="date" />
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>Email for Lead Notifications <span class="required">*</span>
+              <span class="hint">You can add multiple — separate with commas</span>
+            </label>
+            <input type="text" placeholder="leads@company.com, manager@company.com" />
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>Phone for Lead Notifications
+              <span class="hint">Optional — separate multiple numbers with commas</span>
+            </label>
+            <input type="text" placeholder="+1 (555) 000-0000" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: YOUR BUSINESS -->
+      <div class="form-section accent">
+        <div class="section-header">
+          <div class="section-icon">🏢</div>
+          <div>
+            <div class="section-title">Your Business</div>
+            <div class="section-subtitle">Core information about your company</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Company Name <span class="required">*</span></label>
+            <input type="text" placeholder="Your Business LLC" />
+          </div>
+          <div class="form-group">
+            <label>Business Phone <span class="required">*</span></label>
+            <input type="tel" placeholder="+1 (555) 000-0000" />
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>Website <span class="required">*</span></label>
+            <input type="url" placeholder="https://yourcompany.com (if none, type NA)" />
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>Business Email (for website & directories) <span class="required">*</span></label>
+            <input type="email" placeholder="info@yourcompany.com" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Business Formation Date <span class="required">*</span></label>
+            <input type="date" />
+          </div>
+          <div class="form-group">
+            <label>Business EIN # <span class="required">*</span>
+              <span class="hint">Required to register tracking numbers</span>
+            </label>
+            <input type="text" placeholder="XX-XXXXXXX" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Company Annual Revenue <span class="required">*</span></label>
+            <input type="text" placeholder="e.g. $500,000 – $1M" />
+          </div>
+          <div class="form-group">
+            <label>Expected Monthly Leads <span class="required">*</span></label>
+            <input type="text" placeholder="e.g. 20–30 leads/month" />
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>Company Slogan <span class="required">*</span></label>
+            <input type="text" placeholder="Your tagline or motto" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: BUSINESS ADDRESS -->
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-icon">📍</div>
+          <div>
+            <div class="section-title">Business Address</div>
+            <div class="section-subtitle">Your primary business location</div>
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>Street Address <span class="required">*</span></label>
+            <input type="text" placeholder="123 Main Street" />
+          </div>
+        </div>
+
+        <div class="form-row triple">
+          <div class="form-group">
+            <label>City <span class="required">*</span></label>
+            <input type="text" placeholder="City" />
+          </div>
+          <div class="form-group">
+            <label>State <span class="required">*</span></label>
+            <input type="text" placeholder="State" />
+          </div>
+          <div class="form-group">
+            <label>Postal Code <span class="required">*</span></label>
+            <input type="text" placeholder="ZIP" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: SERVICE AREA & HOURS -->
+      <div class="form-section accent">
+        <div class="section-header">
+          <div class="section-icon">🗺️</div>
+          <div>
+            <div class="section-title">Service Area & Hours</div>
+            <div class="section-subtitle">Where you work and when you're available</div>
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>All Counties & Cities You Operate In <span class="required">*</span></label>
+            <textarea placeholder="List all counties and cities where you provide services..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>Top 10 Cities to Target for Work <span class="required">*</span></label>
+            <textarea placeholder="List your top 10 priority cities, one per line..." style="min-height: 100px;"></textarea>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Hours — Monday to Friday <span class="required">*</span></label>
+            <input type="text" placeholder="e.g. 8:00 AM – 6:00 PM" />
+          </div>
+          <div class="form-group">
+            <label>Hours — Saturday & Sunday <span class="required">*</span></label>
+            <input type="text" placeholder="e.g. 9:00 AM – 4:00 PM / Closed" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label>Available for 24/7 Service? <span class="required">*</span></label>
+          <div class="checkbox-group" style="margin-top: 6px;">
+            <label class="checkbox-item">
+              <input type="checkbox" /> Yes, 24/7 Emergency Service
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" /> Weekends
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" /> Holidays
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: SERVICES & DIFFERENTIATORS -->
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-icon">⚡</div>
+          <div>
+            <div class="section-title">Services & What Makes You Different</div>
+            <div class="section-subtitle">What you offer and why clients choose you</div>
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>Services You Provide <span class="required">*</span></label>
+            <textarea placeholder="List all services (e.g. Water Damage Restoration, Fire Damage, Mold Remediation...)"></textarea>
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>Unique Selling Propositions <span class="required">*</span>
+              <span class="hint">What makes you stand out? (e.g. Free estimates, 30-min response time, veteran owned)</span>
+            </label>
+            <textarea placeholder="List as many as you have..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Do You Offer Financing? <span class="required">*</span></label>
+            <div class="radio-group" style="margin-top: 6px;">
+              <label class="radio-item"><input type="radio" name="financing" /> Yes</label>
+              <label class="radio-item"><input type="radio" name="financing" /> No</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Membership / VIP Program? <span class="required">*</span></label>
+            <div class="radio-group" style="margin-top: 6px;">
+              <label class="radio-item"><input type="radio" name="membership" /> Yes</label>
+              <label class="radio-item"><input type="radio" name="membership" /> No</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Trust / Certification Awards
+              <span class="hint">e.g. IICRC, RIA, etc.</span>
+            </label>
+            <input type="text" placeholder="List your certifications" />
+          </div>
+          <div class="form-group">
+            <label>BBB Accredited? <span class="required">*</span></label>
+            <div class="radio-group" style="margin-top: 6px;">
+              <label class="radio-item"><input type="radio" name="bbb" /> Yes</label>
+              <label class="radio-item"><input type="radio" name="bbb" /> No</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>Products / Brands You Work With</label>
+            <input type="text" placeholder="e.g. Dri-Eaz, Restoration EZ, Xactimate..." />
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 6: YOUR STORY -->
+      <div class="form-section accent">
+        <div class="section-header">
+          <div class="section-icon">📖</div>
+          <div>
+            <div class="section-title">Your Story</div>
+            <div class="section-subtitle">Help us tell your brand story to potential customers</div>
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>How Did the Company Get Started? <span class="required">*</span></label>
+            <textarea style="min-height: 110px;" placeholder="Tell us your origin story — the more detail the better. We'll use this to write compelling content for your website and profiles."></textarea>
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>Associations, Charities, or Community Involvement <span class="required">*</span></label>
+            <textarea placeholder="Any organizations you're part of or causes you support..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 7: LOGO UPLOAD -->
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-icon">🎨</div>
+          <div>
+            <div class="section-title">Company Logo</div>
+            <div class="section-subtitle">Upload your logo for use across your marketing materials</div>
+          </div>
+        </div>
+
+        <div class="info-callout">
+          Please upload a <strong>high-resolution PNG or SVG</strong> of your logo, ideally on a transparent background. This will be used on your website, GBP profile, and all directories.
+        </div>
+
+        <div class="file-upload-area">
+          <div class="file-upload-icon">📁</div>
+          <div class="file-upload-text"><span>Click to upload</span> or drag and drop</div>
+          <div class="file-upload-hint">PNG, SVG, or JPG · Max 10MB</div>
+          <input type="file" accept=".png,.jpg,.jpeg,.svg,.webp" style="display:none" />
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="form-section" style="border-top-color: #fe860a; text-align: center;">
+        <div class="info-callout">
+          ✅ <strong>Almost done!</strong> After submitting, you'll be taken to <strong>Step 2</strong> — booking your onboarding call with your Account Manager. The call takes about 1 hour and covers your marketing goals and launch timeline.
+        </div>
+        <div class="submit-section">
+          <button type="submit" class="submit-btn">Submit & Schedule My Call →</button>
+          <div class="submit-note">Your information is secure and will only be used to set up your account.</div>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="footer">© 2025 Restoration Growth Partners · All Rights Reserved</div>
+
+</body>
+</html>
